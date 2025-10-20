@@ -1,12 +1,10 @@
 package com.nasan.demospringai.toolcalling;
 
-import com.nasan.demospringai.Author;
 import com.nasan.demospringai.toolcalling.entity.EmployeeRepository;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.converter.BeanOutputConverter;
-import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,9 +19,9 @@ public class EmployeeController {
 
     @Autowired
     EmployeeRepository employeeRepository;
-    private final OpenAiChatModel chatModel;
+    private final OllamaChatModel chatModel;
 
-    public EmployeeController( OpenAiChatModel chatModel) {
+    public EmployeeController( OllamaChatModel chatModel) {
         this.chatModel = chatModel;
     }
 

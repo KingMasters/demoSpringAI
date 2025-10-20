@@ -1,7 +1,7 @@
 package com.nasan.demospringai.toolcalling;
 
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -9,9 +9,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("toolCalling")
 public class ToolCallingController {
 
-    private final OpenAiChatModel chatModel;
+    private final OllamaChatModel chatModel;
 
-    public ToolCallingController( OpenAiChatModel chatModel) {
+    public ToolCallingController( OllamaChatModel chatModel) {
         this.chatModel = chatModel;
     }
 

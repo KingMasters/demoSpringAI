@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 public class ChatController {
     private static final Logger log = LoggerFactory.getLogger(ChatController.class);
 
-    private final ChatClient chatClient;
+    private final ChatClient chatClient ;
     private final IngestionService ingestionService;
 
     public ChatController(ChatClient.Builder builder, VectorStore vectorStore, IngestionService ingestionService) {
