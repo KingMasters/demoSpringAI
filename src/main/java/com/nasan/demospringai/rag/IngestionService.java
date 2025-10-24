@@ -26,7 +26,7 @@ public class IngestionService{
 
     public void addPdf() throws Exception {
         var pdfReader = new PagePdfDocumentReader(interviewDb);
-       TextSplitter textSplitter = new TokenTextSplitter(200, 80, 5, 10000, true);
+       TextSplitter textSplitter = new TokenTextSplitter(20, 80, 5, 10000, true);
        // TextSplitter textSplitter = new TokenTextSplitter(); //CL100K_BASE encoding -> token
         vectorStore.accept(textSplitter.apply(pdfReader.get()));
         log.info("VectorStore Loaded with data!");

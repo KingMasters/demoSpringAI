@@ -44,13 +44,13 @@ public class  StructuredController {
     //                """;
 
     @GetMapping("/actor")
-    public ActorFilms actorFilms(){
+    public ActorFilms actorFilm(){
         String template = """
                 Generate the filmography of 5 movies for Angelina Jolie . 
-                   {format}
+                {format}
                 """;
 
-        BeanOutputConverter<ActorFilms> beanOutputConverter =  new BeanOutputConverter<>(ActorFilms.class);
+        BeanOutputConverter<ActorFilms> beanOutputConverter =  new BeanOutputConverter<>(new ParameterizedTypeReference<ActorFilms>() { });
         String format = beanOutputConverter.getFormat();
         PromptTemplate promptTemplate =  new PromptTemplate(template, Map.of( "format", format));
         Generation generation = chatModel.call(promptTemplate.create()).getResult();

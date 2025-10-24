@@ -89,7 +89,13 @@ public class ControllerAI {
     @GetMapping("/ai/chatResponseEntityWithDateResponse")
     public List<ActorFilms> chatResponseEntity3(){
         return this.chatClient.prompt()
-                .user("Generate the filmography of 5 movies for Angelina Jolie and Emma Watson.I want Films' name is Capital letter. And Give the dates of movies near the Film name")
+                .user("""
+                        Generate the filmography of 5 movies for Angelina Jolie and 5 movies for Emma Watson.I want Films' name is Capital letter. 
+                        Return a JSON array of actors and their 5 movies.
+                        Each item should have:
+                        - actor: actor name
+                        - movies: list of movie names in CAPITAL letters with release year, and concatinate movie name and year with a hyphen.
+                    """)
                 .call().entity(new ParameterizedTypeReference<List<ActorFilms>>() {});
     }
 }

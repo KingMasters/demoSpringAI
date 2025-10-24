@@ -9,3 +9,13 @@ services:
       - "org.springframework.boot.service-connection=postgres"
     ports:
       - '5432'
+    #volumes:
+    #  - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8080:80"
